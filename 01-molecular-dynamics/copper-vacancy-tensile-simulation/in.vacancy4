@@ -1,0 +1,110 @@
+
+##LAMMPS-MD-CODE-CU
+#T = 300 K, strain rate = 1e10 1/s = 1e-2 1/ps
+# Units: metal (time=ps, distance=Angstrom)
+
+clear
+
+dimension 3
+units metal
+atom_style atomic
+boundary f p p   
+#create box
+region   simulation_box block -120 120 -25 25 -25 25 units box
+create_box 1 simulation_box
+#create geometry
+lattice fcc 3.615
+region   cu_box block -50 50 -20 20 -20 20 units box
+create_atoms 1 region cu_box
+mass 1 63.55
+
+# Grips (ends) and gauge (middle)
+region   cu_left  block -50 -40 -20 20 -20 20 units box
+region   cu_right block  40  50 -20 20 -20 20 units box
+
+group left  region cu_left
+group right region cu_right
+group middle subtract all left right
+delete_atoms random fraction 0.04 yes middle NULL 482793
+
+
+# velocities after delation of atoms
+velocity all    create 300 1993 dist gaussian mom yes rot yes
+velocity left   set 0 0 0
+velocity right  set 0 0 0
+#  Interatomic potential 
+pair_style eam
+pair_coeff * * cu_u3.eam
+
+# Neighbor list settings (skin=2A, update check every step)
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+
+# Relaxation 
+# Hold grips fixed during relax
+fix holdL left  setforce 0.0 0.0 0.0
+fix holdR right setforce 0.0 0.0 0.0
+
+timestep 0.002
+
+# Minimization (with held grips)(damping=100*timestep=0.2)
+minimize 1.0e-12 1.0e-12 20000 200000
+
+# Equilibrate middle at 300 K
+fix 1 middle nvt temp 300 300 0.2
+thermo_style custom step time temp pe ke etotal
+thermo 200
+
+
+run 20000   
+
+
+variable erate equal 1.0e-2    # 1/ps
+
+
+variable L equal (xcm(right,x) - xcm(left,x))
+variable L0 equal ${L}
+
+#  right side moves at vpull = erate * L0
+variable vpull equal (v_erate * v_L0)
+
+print "Initial middle length L0 = ${L0} Angstrom"
+print "Pulling speed (right only) v = ${vpull} Ang/ps"
+print "Strain rate = ${erate} 1/ps (= 1e10 1/s)"
+
+# Release ONLY right hold; keep left fixed
+unfix holdR
+
+
+# Move RIGHT grip only
+fix moveR right move linear ${vpull} 0.0 0.0 units box
+
+##calculation
+# Strain (engineering)
+variable Lnow equal (xcm(right,x) - xcm(left,x))
+variable strain equal ((v_Lnow - v_L0)/v_L0)
+
+compute st middle stress/atom NULL
+compute Sx middle reduce sum c_st[1]
+
+variable A equal 40*40
+variable sigma_eng equal (c_Sx/(v_A*v_L0))/10000.0
+
+variable xL equal xcm(left,x)
+variable xR equal xcm(right,x)
+
+
+compute Tmid middle temp
+
+thermo_style custom step time temp c_Tmid  v_L0 v_Lnow v_strain v_sigma_eng v_xL v_xR pe ke etotal
+thermo_modify lost ignore flush yes
+thermo 200
+
+fix ss all print 50 "${strain} ${sigma_eng}" file cu_stress_strain.txt screen no
+
+dump 1 all xyz 100 dump_cu_tensile.xyz
+dump_modify 1 sort id
+
+restart 10000 restart.*
+run 40000
