@@ -21,9 +21,23 @@ The report compares stress–strain curves and mechanical-property extraction ac
 
 Group deliverables; individual contributions are not specified in the reviewed report.
 
+## How to run
+
+Install LAMMPS with EAM support. Place the required `cu_u3.eam` potential in the same directory as the input file (the archive does not include it). Then run:
+
+```bash
+lmp -in in.vacancy4
+```
+
+The input models 4% randomly removed atoms in the gauge region at 300 K. The archived stress–strain data and log are available below.
+
 ## Files
 
-The archived LAMMPS input, stress–strain data, log and MATLAB figure are included. The required Cu_u3.eam potential is not included; obtain it from an authorized source. Large trajectories and restart files are omitted.
+- [cu_stress_strain.txt](./cu_stress_strain.txt)
+- [in.vacancy4](./in.vacancy4)
+- [log.lammps](./log.lammps)
+- [original-report.pdf](./original-report.pdf)
+- [v4.fig](./v4.fig)
 
 ## Attribution
 
