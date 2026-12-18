@@ -21,9 +21,38 @@ The desktop application produces animated temperature maps and center-point temp
 
 The embedded implementation was tested in simulation, not on physical hardware.
 
+## How to run
+
+From this project directory, with Python 3 installed:
+
+```bash
+python -m pip install numpy matplotlib sympy
+python heat_transfer_pde.py
+```
+
+Tkinter and a graphical desktop session are required for the GUI.
+
+Select the material/diffusivity, initial temperature profile, boundary conditions and grid/time settings in the GUI. Respect the finite-difference stability limit reported by the solver.
+
+The embedded version can be explored in the [original Wokwi simulation](https://wokwi.com/projects/433028121093507073); the local `sketch.ino`, `diagram.json` and `libraries.txt` are its archived source files.
+
+## Example outputs
+
+<p><img src="python-heat-distribution.jpg" width="46%" alt="Python heat distribution"> <img src="esp32-heat-distribution.jpg" width="46%" alt="ESP32 heat distribution"></p>
+
+![Center temperature versus time](temperature-time.png)
+
 ## Files
 
-See the accompanying original project materials in this folder.
+- [diagram.json](./diagram.json)
+- [esp32-heat-distribution.jpg](./esp32-heat-distribution.jpg)
+- [heat_transfer_pde.py](./heat_transfer_pde.py)
+- [libraries.txt](./libraries.txt)
+- [original-report.pdf](./original-report.pdf)
+- [python-heat-distribution.jpg](./python-heat-distribution.jpg)
+- [sketch.ino](./sketch.ino)
+- [temperature-time.png](./temperature-time.png)
+- [wokwi-project.txt](./wokwi-project.txt)
 
 ## Attribution
 
