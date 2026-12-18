@@ -17,9 +17,19 @@ Implement Euler, second-order Runge–Kutta and fourth-order Runge–Kutta metho
 
 The report presents growth and error plots and identifies RK4 as closest to the chosen reference in the reported test. The reference is an idealized assumed law, not an independently established exact solution of the stated equation.
 
+## How to run
+
+From this project directory, with Python 3 installed:
+
+```bash
+python -m pip install numpy matplotlib
+python precipitate_growth.py
+```
+
 ## Files
 
-See the accompanying original project materials in this folder.
+- [original-report.pdf](./original-report.pdf)
+- [precipitate_growth.py](./precipitate_growth.py)
 
 ## Attribution
 
