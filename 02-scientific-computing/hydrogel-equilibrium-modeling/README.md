@@ -17,9 +17,19 @@ Formulate the nonlinear equilibrium relation from Donnan theory, define the resi
 
 The program produces numerical equilibrium estimates and convergence plots. The report emphasizes the importance of suitable initial guesses and illustrates how the method can be applied to chemical and biological equilibrium problems.
 
+## How to run
+
+From this project directory, with Python 3 installed:
+
+```bash
+python -m pip install numpy matplotlib
+python hydrogel_newton.py
+```
+
 ## Files
 
-See the accompanying original project materials in this folder.
+- [hydrogel_newton.py](./hydrogel_newton.py)
+- [original-report.pdf](./original-report.pdf)
 
 ## Attribution
 
