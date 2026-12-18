@@ -17,9 +17,19 @@ Create an interactive computational script accepting elastic modulus, surface en
 
 The project provides an educational comparison of numerical methods and a calculation workflow for fracture-mechanics parameters. The report does not establish an independently validated fracture prediction.
 
+## How to run
+
+From this project directory, with Python 3 installed:
+
+```bash
+python -m pip install numpy matplotlib
+python root_finding.py
+```
+
 ## Files
 
-See the accompanying original project materials in this folder.
+- [original-report.pdf](./original-report.pdf)
+- [root_finding.py](./root_finding.py)
 
 ## Attribution
 
